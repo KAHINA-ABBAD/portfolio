@@ -1,10 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { ASSISTANT_NAME } from "@/lib/chat/persona";
-import { ChatPanel } from "./ChatPanel";
+
+// Le chat (et les données de l'assistante) n'est téléchargé qu'à l'ouverture de la bulle :
+// la plupart des visiteurs ne l'ouvrent pas, inutile de le charger sur chaque page.
+const ChatPanel = dynamic(() => import("./ChatPanel").then((mod) => mod.ChatPanel), {
+  loading: () => <p className="rounded-b-2xl border border-t-0 border-line bg-surface-raised p-4 text-sm text-fg-muted">{ASSISTANT_NAME} arrive…</p>,
+});
 
 /** Bouton flottant présent sur toutes les pages, sauf la page dédiée à l'assistant. */
 export function ChatWidget() {
