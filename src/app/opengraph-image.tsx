@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site";
 
 // Image d'aperçu affichée quand le site est partagé (LinkedIn, WhatsApp, Google…).
-export const alt = "Kahina HINNI — Data Scientist & Data Engineer à Marseille";
+export const alt = "Kahina HINNI — Ingénieure Data & Intelligence Artificielle à Marseille";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,7 +31,7 @@ export default async function OpengraphImage() {
         <img src={logoSrc} alt="" height={96} style={{ objectFit: "contain", alignSelf: "flex-start" }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -2 }}>Kahina HINNI</div>
-          <div style={{ fontSize: 44, marginTop: 12, color: "#f9a8d4" }}>Data Scientist & Data Engineer</div>
+          <div style={{ fontSize: 44, marginTop: 12, color: "#f9a8d4" }}>{siteConfig.jobTitle}</div>
           <div style={{ fontSize: 30, marginTop: 28, color: "#c3aecd" }}>
             IA générative · RAG · Machine Learning · Python — Marseille
           </div>

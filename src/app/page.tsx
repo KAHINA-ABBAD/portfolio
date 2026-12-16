@@ -80,7 +80,7 @@ export default async function HomePage() {
         name: `${profile.firstName} ${profile.lastName}`,
         givenName: profile.firstName,
         familyName: profile.lastName,
-        jobTitle: "Data Scientist & Data Engineer",
+        jobTitle: siteConfig.jobTitle,
         description: siteConfig.description,
         url: siteConfig.url,
         image: `${siteConfig.url}/opengraph-image`,
@@ -269,7 +269,7 @@ export default async function HomePage() {
           />
           <h2 className="mt-2 text-3xl sm:text-4xl">{ASSISTANT_NAME}, mon assistante IA</h2>
           <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-fg-muted lg:mx-0">
-            Elle répond à vos questions sur mon parcours, mes compétences ou mes projets, en français ou en anglais. Avec humour, mais sans jamais inventer.
+            Elle répond à vos questions sur mon parcours, mes compétences ou mes projets, en français ou en anglais. Des réponses argumentées, sans jamais inventer.
           </p>
         </Reveal>
         <Reveal delay={150}>

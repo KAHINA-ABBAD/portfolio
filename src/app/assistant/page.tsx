@@ -8,7 +8,7 @@ import { Highlight, Section } from "@/components/ui/Section";
 
 export const metadata: Metadata = pageMetadata({
   title: "Assistant IA",
-  description: "Posez vos questions sur le parcours, les compétences et les projets de Kahina HINNI, Data Scientist.",
+  description: "Posez vos questions sur le parcours, les compétences et les projets de Kahina HINNI, Ingénieure Data & Intelligence Artificielle.",
   path: "/assistant",
 });
 
@@ -31,7 +31,7 @@ export default async function AssistantPage({ searchParams }: AssistantPageProps
         }
         description={
           <p>
-            Elle connaît mon parcours, mes compétences et mes projets, et répond avec une touche d&apos;humour.
+            Elle connaît mon parcours, mes compétences et mes projets, et répond aux questions des recruteurs comme des professionnels de la Data et de l&apos;IA, exemples et chiffres à l&apos;appui.
             Si elle ne sait pas, elle le dit plutôt que d&apos;inventer.
           </p>
         }

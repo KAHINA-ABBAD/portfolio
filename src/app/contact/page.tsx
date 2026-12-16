@@ -10,7 +10,7 @@ import { getProfile } from "@/lib/content";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Contacter Kahina HINNI, Data Scientist & Data Engineer à Marseille.",
+  description: "Contacter Kahina HINNI, Ingénieure Data & Intelligence Artificielle à Marseille.",
   path: "/contact",
 });
 

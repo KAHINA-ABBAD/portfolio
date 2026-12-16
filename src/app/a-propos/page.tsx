@@ -14,7 +14,7 @@ import { getEducation, getExperiences, getProfile } from "@/lib/content";
 export const metadata: Metadata = pageMetadata({
   title: "À propos : parcours et expériences",
   description:
-    "Parcours de Kahina HINNI, Data Scientist & Data Engineer à Marseille : Master Expert IA / Data à La Plateforme_, assistant IA RAG déployé en production chez La Communauté.",
+    "Parcours de Kahina HINNI, Ingénieure Data & Intelligence Artificielle à Marseille : Master Expert IA / Data à La Plateforme_, assistant IA RAG déployé en production chez La Communauté.",
   path: "/a-propos",
 });
 

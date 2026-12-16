@@ -19,15 +19,28 @@ export function ChatMessageBubble({ message }: { message: ChatMessage }) {
         {message.sources && message.sources.length > 0 ? (
           <div className="mt-2 flex flex-wrap gap-1.5 border-t border-line pt-2">
             <span className="text-xs text-fg-subtle">Sources :</span>
-            {message.sources.map((source) => (
-              <Link
-                key={source.href}
-                href={source.href}
-                className="text-xs font-medium text-blush-200 underline-offset-2 hover:underline"
-              >
-                {source.label}
-              </Link>
-            ))}
+            {message.sources.map((source) =>
+              source.href.startsWith("http") ? (
+                // Lien externe (GitHub…) : ouvert dans un nouvel onglet pour ne pas perdre la conversation
+                <a
+                  key={source.href}
+                  href={source.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-blush-200 underline-offset-2 hover:underline"
+                >
+                  {source.label} ↗
+                </a>
+              ) : (
+                <Link
+                  key={source.href}
+                  href={source.href}
+                  className="text-xs font-medium text-blush-200 underline-offset-2 hover:underline"
+                >
+                  {source.label}
+                </Link>
+              ),
+            )}
           </div>
         ) : null}
       </div>

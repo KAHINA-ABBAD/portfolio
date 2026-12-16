@@ -164,10 +164,10 @@ export function AssistantVisual() {
           </div>
         </div>
         <p className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-md bg-gradient-to-r from-rose to-orchid px-4 py-2.5 text-sm text-white">
-          Raconte-moi une blague&nbsp;!
+          Quelle est sa formation&nbsp;?
         </p>
         <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-surface-muted px-4 py-2.5 text-sm text-fg-soft">
-          Une requête SQL entre dans un bar et demande à deux tables&nbsp;: «&nbsp;Je peux faire une jointure&nbsp;?&nbsp;»
+          Kahina est en dernière année du Master «&nbsp;Expert IA / Data&nbsp;» à La Plateforme_.
         </p>
         <p className="flex w-fit gap-1.5 rounded-2xl rounded-bl-md bg-surface-muted px-4 py-3.5">
           {[0, 150, 300].map((delay) => (

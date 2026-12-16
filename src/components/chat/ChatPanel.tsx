@@ -13,15 +13,16 @@ const MAX_LENGTH = 500;
 const SUGGESTIONS = [
   "Présente-moi Kahina",
   "Pourquoi recruter Kahina ?",
-  "Parle-moi de l'assistant IA RAG",
-  "Quelles sont ses compétences ?",
-  "Raconte-moi une blague",
+  "Quels résultats concrets a-t-elle obtenus ?",
+  "Quelles sont ses soft skills ?",
+  "Comment est construit son assistant RAG ?",
+  "A-t-elle déjà mis un modèle en production ?",
 ];
 
 const WELCOME: ChatMessage = {
   id: "welcome",
   role: "assistant",
-  content: `Bonjour ! Moi c'est ${ASSISTANT_NAME}, l'assistante de Kahina. Je connais son parcours, ses compétences et ses projets sur le bout des circuits.\n\nPosez-moi vos questions, en français ou en anglais. Promis, je ne vous demanderai pas de remplir un formulaire Cerfa.`,
+  content: `Bonjour ! Moi c'est ${ASSISTANT_NAME}, l'assistante de Kahina. Je connais son parcours, ses compétences et ses projets sur le bout des circuits.\n\nRecruteur, RH ou professionnel de la Data et de l'IA : posez-moi vos questions, en français ou en anglais.`,
 };
 
 let counter = 0;
@@ -160,9 +161,6 @@ export function ChatPanel({ className, heightClassName = "h-96", initialQuestion
           <span className="sr-only">Envoyer</span>
         </button>
       </form>
-      <p className="px-4 pb-3 text-[11px] text-fg-subtle">
-        Version de démonstration : {ASSISTANT_NAME} répond à partir des données du portfolio, avec une touche d&apos;humour.
-      </p>
     </div>
   );
 }

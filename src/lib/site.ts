@@ -10,11 +10,17 @@ export const siteConfig = {
   name: "Kahina HINNI",
   /** Adresse publique du site : sert aux liens absolus (partages, sitemap, Google). */
   url: "https://www.kahinahinni.fr",
-  title: "Kahina HINNI — Data Scientist & Data Engineer à Marseille",
+  /** Métier affiché partout (titres, aperçus de partage, données pour Google). */
+  jobTitle: "Ingénieure Data & Intelligence Artificielle",
+  shortJobTitle: "Ingénieure Data & IA",
+  title: "Kahina HINNI — Ingénieure Data & Intelligence Artificielle à Marseille",
   description:
-    "Kahina HINNI, Data Scientist & Data Engineer à Marseille : IA générative, assistant RAG déployé en production, machine learning, Python et data engineering.",
+    "Kahina HINNI, Ingénieure Data & Intelligence Artificielle à Marseille : IA générative, assistant RAG déployé en production, machine learning, Python et data engineering.",
   keywords: [
     "Kahina HINNI",
+    "Ingénieure Data",
+    "Ingénieure IA",
+    "Ingénieure Data IA Marseille",
     "Data Scientist",
     "Data Engineer",
     "Data Analyst",

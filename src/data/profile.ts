@@ -3,7 +3,7 @@ import type { Profile } from "./types";
 export const profile: Profile = {
   firstName: "Kahina",
   lastName: "HINNI",
-  headline: "Data Scientist & Engineer | Data Analyst",
+  headline: "Ingénieure Data & Intelligence Artificielle",
   location: "Marseille",
   highlight: "Agent IA déployé en production, utilisé par plus de 30 salariés.",
   summary: [

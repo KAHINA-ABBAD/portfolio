@@ -13,8 +13,8 @@ interface PageSeo {
 
 /** Métadonnées complètes d'une page : titre, description, URL canonique, aperçu de partage. */
 export function pageMetadata({ title, description, path, type = "website", publishedTime, tags }: PageSeo): Metadata {
-  // Même forme que le modèle de titre du layout : « Page · Kahina HINNI, Data Scientist ».
-  const fullTitle = title ? `${title} · ${siteConfig.name}, Data Scientist` : siteConfig.title;
+  // Même forme que le modèle de titre du layout : « Page · Kahina HINNI, Ingénieure Data & IA ».
+  const fullTitle = title ? `${title} · ${siteConfig.name}, ${siteConfig.shortJobTitle}` : siteConfig.title;
   // Image d'aperçu générée par app/opengraph-image.tsx, partagée par toutes les pages.
   const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteConfig.title }];
   return {
