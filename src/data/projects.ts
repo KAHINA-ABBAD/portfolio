@@ -15,8 +15,9 @@ export const projects: Project[] = [
     duration: "11 mois",
     missions: [
       "Concevoir et déployer un assistant IA basé sur une architecture RAG.",
+      "Extraire les documents avec Docling, les découper en chunks et les transformer en embeddings.",
       "Développer le pipeline de recherche sémantique avec LangChain et ChromaDB.",
-      "Intégrer des modèles de langage via API et développer l'API REST avec FastAPI.",
+      "Intégrer des modèles de langage via API et développer l'API REST avec FastAPI, sécurisée par une authentification JWT.",
       "Structurer les données et optimiser les prompts pour améliorer la pertinence des réponses.",
       "Déployer la solution en production et accompagner les utilisateurs.",
     ],
@@ -26,7 +27,7 @@ export const projects: Project[] = [
     ],
     lessons:
       "Autonomie dans la conduite d'un projet de bout en bout, développement Python, architecture RAG, intégration d'API, capacité à traduire un besoin métier en solution technique et accompagnement des utilisateurs.",
-    stack: ["Python", "LangChain", "ChromaDB", "Embeddings", "LLM via API", "FastAPI"],
+    stack: ["Python", "LangChain", "Docling", "ChromaDB", "Embeddings", "LLM via API", "FastAPI", "JWT"],
     repositoryUrl: null,
     demoUrl: null,
   },

@@ -18,6 +18,17 @@ const GITHUB = "https://github.com/KAHINA-ABBAD";
 
 export const githubProjects: GithubProject[] = [
   {
+    id: "rosetta",
+    title: "Pierre de Rosette",
+    repo: `${GITHUB}/Rosetta`,
+    summary:
+      "Traduction automatique français-anglais par deep learning, sur le corpus Tatoeba. Pipeline de nettoyage et de tokenisation (SentencePiece), modèle encodeur-décodeur avec une architecture GRU et le mécanisme d'attention de Bahdanau, évaluation avec le score BLEU et comparaison RNN / LSTM / GRU et MarianMT, puis une application de démonstration.",
+    summaryEn:
+      "French-English machine translation with deep learning on the Tatoeba corpus. Cleaning and tokenisation pipeline (SentencePiece), encoder-decoder model with a GRU architecture and Bahdanau attention, BLEU evaluation and comparison of RNN / LSTM / GRU and MarianMT, then a demo application.",
+    stack: ["Python", "NLP", "GRU", "Attention de Bahdanau", "SentencePiece", "BLEU"],
+    keywords: ["rosetta", "rosette", "traduction", "translation", "traduction automatique", "machine translation", "gru", "bahdanau", "attention", "seq2seq", "encodeur decodeur", "nlp", "tatoeba"],
+  },
+  {
     id: "place-publique",
     title: "Place Publique",
     repo: `${GITHUB}/place_publique`,

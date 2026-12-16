@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { sendChatMessage } from "@/lib/chat/client";
+import { STARTER_QUESTIONS } from "@/lib/chat/knowledge-base";
 import { ASSISTANT_NAME } from "@/lib/chat/persona";
 import type { ChatMessage } from "@/lib/chat/types";
 import { cn } from "@/lib/cn";
@@ -10,19 +11,11 @@ import { ChatMessageBubble } from "./ChatMessageBubble";
 
 const MAX_LENGTH = 500;
 
-const SUGGESTIONS = [
-  "Présente-moi Kahina",
-  "Pourquoi recruter Kahina ?",
-  "Quels résultats concrets a-t-elle obtenus ?",
-  "Quelles sont ses soft skills ?",
-  "Comment est construit son assistant RAG ?",
-  "A-t-elle déjà mis un modèle en production ?",
-];
-
 const WELCOME: ChatMessage = {
   id: "welcome",
   role: "assistant",
-  content: `Bonjour ! Moi c'est ${ASSISTANT_NAME}, l'assistante de Kahina. Je connais son parcours, ses compétences et ses projets sur le bout des circuits.\n\nRecruteur, RH ou professionnel de la Data et de l'IA : posez-moi vos questions, en français ou en anglais.`,
+  content: `Bonjour, je suis ${ASSISTANT_NAME}, l'assistante virtuelle du portfolio de Kahina HINNI.\n\nRecruteur, responsable technique ou professionnel de la Data et de l'IA : posez-moi vos questions sur son parcours, ses compétences et ses projets, en français ou en anglais.`,
+  suggestions: STARTER_QUESTIONS,
 };
 
 let counter = 0;
@@ -74,7 +67,13 @@ export function ChatPanel({ className, heightClassName = "h-96", initialQuestion
       const reply = await sendChatMessage(text);
       setMessages((previous) => [
         ...previous,
-        { id: nextId(), role: "assistant", content: reply.content, sources: reply.sources },
+        {
+          id: nextId(),
+          role: "assistant",
+          content: reply.content,
+          sources: reply.sources,
+          suggestions: reply.suggestions,
+        },
       ]);
     } catch {
       setError(`${ASSISTANT_NAME} fait une petite pause (même les IA en ont besoin). Réessayez dans un instant.`);
@@ -88,7 +87,14 @@ export function ChatPanel({ className, heightClassName = "h-96", initialQuestion
     void ask(input);
   }
 
-  const showSuggestions = messages.length === 1;
+  // Relances de la dernière réponse d'Ada (questions de départ à l'ouverture), sans celles déjà posées
+  const lastMessage = messages[messages.length - 1];
+  const asked = new Set(messages.filter((m) => m.role === "user").map((m) => m.content));
+  const suggestions =
+    !pending && lastMessage?.role === "assistant"
+      ? (lastMessage.suggestions ?? []).filter((question) => !asked.has(question))
+      : [];
+  const showSuggestions = suggestions.length > 0;
 
   return (
     <div className={cn("flex flex-col overflow-hidden rounded-2xl border border-line bg-surface-raised", className)}>
@@ -119,7 +125,7 @@ export function ChatPanel({ className, heightClassName = "h-96", initialQuestion
 
       {showSuggestions ? (
         <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3">
-          {SUGGESTIONS.map((suggestion) => (
+          {suggestions.map((suggestion) => (
             <button
               key={suggestion}
               type="button"

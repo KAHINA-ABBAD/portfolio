@@ -10,9 +10,12 @@ export interface ChatMessage {
   role: ChatRole;
   content: string;
   sources?: ChatSource[];
+  /** Questions de relance proposées sous la réponse */
+  suggestions?: string[];
 }
 
 export interface ChatReply {
   content: string;
   sources: ChatSource[];
+  suggestions?: string[];
 }
