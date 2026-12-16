@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-name: var(--font-syne), var(--font-bricolage), ui-sans-serif, sans-serif;
+
+  /* Prune : fonds sombres */
+  --color-plum-200: #d8b4fe; /* texte d'accent violet clair */
+  --color-plum-500: #9a5cb0;
+  --color-plum-800: #3b1450;
+  --color-plum-900: #1d0828;
+  --color-plum-950: #0c0311;
+
+  /* Rose : texte d'accent et action */
+  --color-blush-200: #f9a8d4;
+  --color-blush-300: #f472b6;
+  --color-blush-400: #f472b6;
+  --color-blush-500: #ec4899;
+
+  /* Accents tirés du logo KH (rose → magenta → violet) */
+  --color-rose: #ea3c9c;
+  --color-orchid: #c026d3;
+  --color-violet: #8b3fd9;
+  --color-lilac: #c4b5fd;
+
+  /* Tokens sémantiques : thème sombre */
+  --color-surface: #0c0311;
+  --color-surface-raised: #170a20;
+  --color-surface-muted: #23102f;
+  --color-surface-sunken: #08020c;
+  --color-line: #36183f;
+  --color-fg: #ffffff;
+  --color-fg-soft: #eadcf0;
+  --color-fg-muted: #c3aecd;
+  --color-fg-subtle: #9a84a6;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+  --animate-orbit: orbit 14s linear infinite;
+  --animate-ken-burns: ken-burns 6s ease-out forwards;
+  --animate-progress: progress var(--slide-duration, 4.5s) linear forwards;
+
+  /* Zoom lent et léger glissement, façon « Ken Burns », pour les photos de voyage */
+  @keyframes ken-burns {
+    from { transform: scale(1.02) translate(0, 0); }
+    to { transform: scale(1.14) translate(-2%, -1.5%); }
+  }
+
+  /* Point de donnée qui circule d'une étape à l'autre */
+  --animate-flow: flow 2.4s ease-in-out infinite;
+  @keyframes flow {
+    0% { left: 0%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+
+  /* Barre de progression de la photo en cours */
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-fg-soft antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight text-fg;
+  }
+
+  ::selection {
+    @apply bg-rose/40 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blush-300;
+  }
+}
+
+/* Bandeau très légèrement éclairci, pour rythmer les pages longues */
+.tone-cream {
+  background-color: rgb(255 255 255 / 0.015);
+}
+
+/* Panneau « verre » : fond translucide, bordure lumineuse au survol */
+.glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015));
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(14px);
+}
+
+/* Nom « signature » : dégradé qui glisse et lueur au survol */
+.name-gradient {
+  background-image: linear-gradient(90deg, #f9a8d4, #ea3c9c, #c026d3, #8b3fd9, #f9a8d4);
+  background-size: 250% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition:
+    background-position 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
+}
+
+.group:hover .name-gradient {
+  background-position: 100% 50%;
+  filter: drop-shadow(0 0 18px rgb(236 72 153 / 0.55));
+}
+
+/* Lueur rose autour d'un élément mis en avant */
+.glow {
+  box-shadow:
+    0 0 0 1px rgb(236 72 153 / 0.35),
+    0 10px 40px -10px rgb(236 72 153 / 0.55);
+}
+
+/* Apparition au scroll, pilotée par le composant <Reveal> */
+/* ---------- Texte des articles (MDX) ---------- */
+.article-content {
+  color: var(--color-fg-soft);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.article-content > * + * { margin-top: 1.25rem; }
+.article-content h2 {
+  margin-top: 3rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: var(--color-fg);
+}
+.article-content h3 {
+  margin-top: 2rem;
+  font-size: 1.3rem;
+  color: var(--color-fg);
+}
+.article-content strong { color: var(--color-fg); }
+.article-content a {
+  color: var(--color-blush-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-content a:hover { color: var(--color-fg); }
+.article-content ul { list-style: disc; padding-left: 1.4rem; }
+.article-content ol { list-style: decimal; padding-left: 1.4rem; }
+.article-content li + li { margin-top: 0.4rem; }
+.article-content li::marker { color: var(--color-rose); }
+.article-content blockquote {
+  border-left: 3px solid var(--color-rose);
+  border-radius: 0 1rem 1rem 0;
+  background: rgb(234 60 156 / 0.08);
+  padding: 1rem 1.25rem;
+  color: var(--color-fg);
+}
+/* Code dans le texte */
+.article-content :not(pre) > code {
+  border-radius: 0.375rem;
+  background: rgb(255 255 255 / 0.08);
+  padding: 0.1rem 0.4rem;
+  font-size: 0.9em;
+  color: var(--color-blush-200);
+}
+/* Blocs de code */
+.article-content pre {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface-sunken);
+  padding: 1.25rem 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--color-lilac);
+}
+.article-content table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.article-content th,
+.article-content td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+}
+.article-content th { color: var(--color-fg); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Halo qui suit la souris, piloté par <SpotlightCard> */
+.spotlight {
+  background-image: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in oklab, var(--color-blush-500) 16%, transparent),
+    transparent 60%
+  );
+}
+
+/* Effet « enfoncé » au clic, sur tout élément interactif marqué .press */
+.press {
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    translate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.press:active {
+  transform: scale(0.96);
+}
+
+/* Onde qui part du point de clic, posée par <ClickRipple> sur [data-ripple] */
+[data-ripple] {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-dot {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.25;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 0.6s ease-out forwards;
+}
+
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Pile de couches 3D de la section Compétences : les couches s'écartent au survol */
+.stack-3d {
+  perspective: 900px;
+}
+
+.stack-3d .layer {
+  transform: rotateX(58deg) rotateZ(45deg) translateZ(var(--z, 0px));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stack-3d:hover .layer {
+  transform: rotateX(58deg) rotateZ(45deg) translateZ(calc(var(--z, 0px) * 1.6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ripple-dot {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

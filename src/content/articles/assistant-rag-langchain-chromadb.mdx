@@ -1,0 +1,136 @@
+export const metadata = {
+  title: "Construire un assistant RAG avec LangChain et ChromaDB",
+  description:
+    "Le principe du RAG, puis les étapes pour qu'un assistant IA réponde à partir de vos propres documents : chargement, découpage, embeddings, recherche et génération.",
+  date: "2026-12-16",
+  category: "Tutoriel",
+  tags: ["RAG", "LangChain", "ChromaDB", "Python"],
+  readingTime: 8,
+};
+
+Un modèle de langage sait beaucoup de choses… sauf ce qui se trouve dans **vos** documents : procédures internes, guides, comptes rendus. Le **RAG** (_Retrieval-Augmented Generation_) règle ce problème : avant de répondre, l'assistant va chercher les passages utiles dans vos documents, puis il rédige sa réponse **à partir de ces passages**.
+
+C'est l'approche que j'ai utilisée pour [l'assistant IA déployé chez La Communauté](/projets/assistant-ia-rag). Ce tutoriel en reprend les étapes, avec un exemple de code en Python.
+
+## Le principe en trois temps
+
+1. **Indexer** : on découpe les documents en petits morceaux et on les transforme en vecteurs (des _embeddings_), rangés dans une base vectorielle.
+2. **Retrouver** : à chaque question, on cherche les morceaux dont le sens est le plus proche.
+3. **Générer** : on donne la question **et** ces morceaux au modèle, avec la consigne de ne répondre qu'à partir d'eux.
+
+> L'intérêt : les réponses s'appuient sur vos sources, peuvent les citer, et restent à jour dès que vous ajoutez un document, sans réentraîner de modèle.
+
+## Étape 0 : installer les outils
+
+```bash
+pip install langchain langchain-community langchain-text-splitters \
+            langchain-chroma langchain-huggingface pypdf
+```
+
+Les noms des paquets LangChain évoluent souvent : vérifiez la documentation de la version que vous installez.
+
+## Étape 1 : charger les documents
+
+```python
+from langchain_community.document_loaders import PyPDFDirectoryLoader
+
+loader = PyPDFDirectoryLoader("documents/")
+documents = loader.load()
+print(f"{len(documents)} pages chargées")
+```
+
+Chaque page devient un objet `Document` avec son texte et ses **métadonnées** (nom du fichier, numéro de page). Gardez-les précieusement : elles serviront à citer les sources.
+
+## Étape 2 : découper en morceaux (_chunks_)
+
+Un document entier est trop long pour être comparé finement à une question. On le découpe donc en morceaux qui se chevauchent légèrement, pour ne pas couper une idée en deux.
+
+```python
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=100)
+chunks = splitter.split_documents(documents)
+```
+
+La taille des morceaux est le premier réglage à tester :
+
+| Taille des morceaux | Avantage | Inconvénient |
+| --- | --- | --- |
+| Petite (300–500 caractères) | Recherche très précise | Perd parfois le contexte |
+| Moyenne (700–1 000) | Bon compromis pour commencer | — |
+| Grande (1 500 et plus) | Garde tout le contexte | Bruit, réponses moins ciblées |
+
+## Étape 3 : créer les embeddings et la base vectorielle
+
+Un _embedding_ transforme un texte en une liste de nombres qui représente son **sens**. Deux phrases proches par le sens ont des vecteurs proches, même avec des mots différents. ChromaDB stocke ces vecteurs et sait retrouver les plus proches.
+
+```python
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_chroma import Chroma
+
+# Modèle multilingue : important pour des documents en français.
+embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+)
+
+base = Chroma.from_documents(chunks, embeddings, persist_directory="chroma_db")
+```
+
+L'indexation ne se fait qu'**une fois** (puis à chaque ajout de document) : la base est enregistrée dans le dossier `chroma_db`.
+
+## Étape 4 : retrouver les passages utiles
+
+```python
+retriever = base.as_retriever(search_kwargs={"k": 4})
+
+question = "Où trouver la procédure d'accueil des nouveaux salariés ?"
+passages = retriever.invoke(question)
+
+for passage in passages:
+    print(passage.metadata["source"], "→", passage.page_content[:80])
+```
+
+`k` fixe le nombre de passages renvoyés. Trop peu, et la réponse risque d'être incomplète ; trop, et le modèle se noie dans des informations inutiles.
+
+## Étape 5 : générer la réponse
+
+On assemble les passages en un **contexte**, puis on écrit une consigne claire. C'est elle qui rend l'assistant fiable :
+
+```python
+from langchain_core.prompts import ChatPromptTemplate
+
+prompt = ChatPromptTemplate.from_template(
+    """Tu es l'assistant documentaire de l'entreprise.
+Réponds uniquement à partir du contexte ci-dessous.
+Si la réponse n'y figure pas, dis simplement que tu ne sais pas.
+Cite le nom du document utilisé.
+
+Contexte :
+{contexte}
+
+Question : {question}"""
+)
+
+contexte = "\n\n".join(
+    f"[{p.metadata['source']}]\n{p.page_content}" for p in passages
+)
+
+llm = ...  # le modèle de votre choix (API ou modèle local), via son intégration LangChain
+reponse = (prompt | llm).invoke({"contexte": contexte, "question": question})
+print(reponse.content)
+```
+
+## Les pièges les plus fréquents
+
+- **Documents mal extraits** : un PDF scanné sans texte donne des morceaux vides. Vérifiez toujours ce que contient `chunks` avant d'indexer.
+- **Pas de « je ne sais pas »** : sans cette consigne, le modèle invente une réponse plausible. C'est le point le plus important pour gagner la confiance des utilisateurs.
+- **Pas de sources** : afficher le document d'origine permet de vérifier la réponse, et rassure.
+- **Évaluer à l'œil** : préparez une petite liste de questions types avec leurs bonnes réponses, et relancez-la à chaque réglage (taille des morceaux, `k`, consigne).
+
+## Pour aller plus loin
+
+- **Mettre en production** : exposer l'assistant derrière une API (par exemple avec FastAPI) et le conteneuriser avec Docker.
+- **Améliorer la recherche** : combiner la recherche par sens avec une recherche par mots-clés, ou réordonner les passages trouvés.
+- **Mesurer l'usage** : questions sans réponse, retours des utilisateurs… ce sont eux qui disent quoi améliorer.
+
+Vous pouvez aussi tester [mon assistant IA](/assistant), qui répond aux questions sur mon parcours et mes projets.
