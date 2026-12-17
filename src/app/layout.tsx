@@ -42,6 +42,10 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  // Preuve de propriété du site pour Google Search Console
+  verification: {
+    google: "L1lJ9FjfYB-m9D9wt8KJt9hIcpGKenwXo2pcGeuRHjc",
+  },
 };
 
 export const viewport: Viewport = {
