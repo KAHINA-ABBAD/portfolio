@@ -177,6 +177,26 @@ export const knowledgeBase: KnowledgeEntry[] = [
     suggestions: follow("profile", "results", "tech"),
   },
   {
+    id: "name",
+    weight: 2,
+    keywords: ["ada", "appelle", "pourquoi ada", "appelle ada", "nom ada", "pourquoi nom", "ce nom", "ton nom", "origine du nom", "origine nom", "vient ton nom", "lovelace", "why ada", "why nom", "your nom come"],
+    answer: {
+      fr: {
+        text: [
+          `Je m'appelle ${ASSISTANT_NAME}, en hommage à Ada Lovelace, mathématicienne anglaise du XIXe siècle. En 1843, elle a écrit le premier algorithme destiné à être exécuté par une machine, la machine analytique de Charles Babbage : on la considère comme la première programmeuse de l'histoire.`,
+          "Une pionnière de l'informatique, pour l'assistante d'une ingénieure Data & Intelligence Artificielle : le choix s'imposait.",
+        ],
+      },
+      en: {
+        text: [
+          `My name is ${ASSISTANT_NAME}, a tribute to Ada Lovelace, a 19th-century English mathematician. In 1843 she wrote the first algorithm intended to be run by a machine, Charles Babbage's Analytical Engine, which makes her the first programmer in history.`,
+          "A pioneer of computing, for the assistant of a Data & AI engineer: the choice made sense.",
+        ],
+      },
+    },
+    suggestions: follow("profile", "rag", "tech"),
+  },
+  {
     id: "thanks",
     keywords: ["merci", "thanks", "thank you", "super", "genial", "parfait", "top", "bravo", "nickel", "great", "awesome"],
     answer: {
@@ -227,7 +247,7 @@ export const knowledgeBase: KnowledgeEntry[] = [
   },
   {
     id: "why",
-    keywords: ["pourquoi recruter", "pourquoi elle", "pourquoi kahina", "pourquoi la choisir", "pourquoi embaucher", "atout", "atouts", "points forts", "forces", "valeur ajoutee", "why recruter", "why her", "why should", "strengths"],
+    keywords: ["pourquoi recruter", "pourquoi", "pourquoi kahina", "pourquoi la choisir", "pourquoi embaucher", "atout", "atouts", "points forts", "forces", "valeur ajoutee", "why recruter", "why her", "why should", "strengths"],
     answer: {
       fr: {
         text: [

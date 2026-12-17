@@ -60,6 +60,21 @@ const SYNONYMS: Record<string, string> = {
   resultat: "resultats",
   results: "resultats",
   llms: "llm",
+  // Variantes et fautes de frappe courantes de « s'appeler »
+  appel: "appelle",
+  appelles: "appelle",
+  appele: "appelle",
+  appelee: "appelle",
+  appeler: "appelle",
+  appeles: "appelle",
+  apelle: "appelle",
+  apel: "appelle",
+  apelles: "appelle",
+  apeler: "appelle",
+  called: "appelle",
+  named: "appelle",
+  prenom: "nom",
+  name: "nom",
   depots: "depot",
   repos: "depot",
   repo: "depot",
@@ -73,6 +88,9 @@ function clean(text: string): string {
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[’`']/g, " ")
+    // Pronoms collés par un tiret : « maîtrise-t-elle », « appelles-tu », « présente-moi »
+    .replace(/-t-(elle|il|on|elles|ils)\b/g, " $1")
+    .replace(/-(elle|il|on|elles|ils|tu|vous|nous|je|moi|toi)\b/g, " $1")
     .replace(/[^a-z0-9/+#@.\s-]/g, " ")
     .replace(/(^|\s)-+|-+(\s|$)/g, " ")
     .replace(/\.(\s|$)/g, " ");
